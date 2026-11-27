@@ -65,7 +65,7 @@ flowchart LR
 
 ## Tech stack
 
-n8n (self-hosted, Docker) · n8n AI Agent (LangChain) · Google Gemini 2.5 Flash · Structured Output Parser · Google Sheets · Gmail · Telegram (optional) · Webhooks / REST · JavaScript (Code node) · Python (validation script)
+n8n 2.x (self-hosted, Docker) · n8n AI Agent (LangChain) · Google Gemini 2.5 Flash · Structured Output Parser · Google Sheets · Gmail · Telegram (optional) · Webhooks / REST · JavaScript (Code node) · Python (validation script)
 
 ## Repository structure
 
@@ -84,13 +84,13 @@ v1/                                  previous version without AI (kept for compa
 
 ## Setup (about 20 minutes)
 
-**Requirements:** n8n 1.80 or newer (self-hosted or Cloud), a Google account, and a free [Gemini API key](https://aistudio.google.com/app/apikey).
+**Requirements:** n8n 2.x (built for 2.35, self-hosted Docker or Cloud), a Google account, and a free [Gemini API key](https://aistudio.google.com/app/apikey).
 
 1. **Google Sheet:** create a spreadsheet with three tabs named `Leads`, `Servicios` and `Errores`. Import the matching CSV from `docs/sheets-template/` into each one (File → Import → Replace current sheet). Edit `Servicios` with your real services.
 2. **Credentials in n8n** (*Credentials → Add credential*):
    - `Google Sheets OAuth2 API`
    - `Gmail OAuth2`
-   - `Google Gemini (PaLM) API` → paste your Gemini API key
+   - `Google Gemini (PaLM) API` → paste your Gemini API key. In the `Gemini Chat Model` node you can pick any current *Flash* model from the list (default in the file: `gemini-2.5-flash`)
    - `Telegram API` (optional)
 3. **Import the workflows** (*Workflows → Import from file*), in this order: `03`, `02`, `01`.
 4. **Replace the placeholders** in each workflow:
@@ -99,7 +99,7 @@ v1/                                  previous version without AI (kept for compa
    - Pick your credential in every node that shows a warning
    - *Settings → Error workflow* of 01 and 02 → select `CRM Leads con IA v2 - Manejo de Errores`
 5. **Configure** the `Configuracion` node: `modo_email` (`borrador` or `automatico`) and follow-up days per category.
-6. **Test** with the steps in [tests/TEST_PLAN.md](tests/TEST_PLAN.md), then **activate** workflows 01 and 02.
+6. **Test** with the steps in [tests/TEST_PLAN.md](tests/TEST_PLAN.md), then **publish** workflows 01 and 02 (the *Publish* button in n8n 2.x).
 
 ### Connect your form
 
@@ -183,7 +183,7 @@ Sigue los pasos de la sección **Setup** de arriba:
 3. Importa los workflows en el orden 03, 02, 01.
 4. Reemplaza los valores `REEMPLAZAR_`.
 5. Configura el nodo `Configuracion`.
-6. Prueba con `tests/TEST_PLAN.md` y activa los workflows.
+6. Prueba con `tests/TEST_PLAN.md` y publica los workflows 01 y 02 (botón *Publish* en n8n 2.x).
 
 ### Pruebas
 

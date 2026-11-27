@@ -3,7 +3,7 @@
   "nodes": [
     {
       "parameters": {},
-      "id": "3c751fc0-9a10-42b8-aed9-7c4db2e27c89",
+      "id": "36b41ddf-9c1c-4a83-8cc4-58e82a943278",
       "name": "Error Trigger",
       "type": "n8n-nodes-base.errorTrigger",
       "typeVersion": 1,
@@ -87,7 +87,7 @@
           "cellFormat": "RAW"
         }
       },
-      "id": "795ff37b-4153-42b7-a1c6-197a43b9df9b",
+      "id": "2d571b57-f321-4eed-9f70-324fbb44f5e7",
       "name": "Registrar Error",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
@@ -113,7 +113,7 @@
           "appendAttribution": false
         }
       },
-      "id": "52ed3b1b-9037-44fb-9d7f-b36830b6c855",
+      "id": "18d59dfa-8135-4d11-b2e0-92dac380ea07",
       "name": "Gmail - Alerta de Error",
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.1,
@@ -135,7 +135,7 @@
         "height": 240,
         "color": 3
       },
-      "id": "032fd44a-4a11-43ef-bb39-1c1b8a0567a0",
+      "id": "c9dc1277-36ea-4dbc-a25f-e0478802bea7",
       "name": "Nota - Errores",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,

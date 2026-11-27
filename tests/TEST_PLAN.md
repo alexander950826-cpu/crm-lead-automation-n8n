@@ -24,7 +24,7 @@ Antes de empezar, confirma que:
 | 08 | Poner una API key de Gemini falsa en la credencial y enviar `02` con otro email | `categoria = pendiente_revision`, alerta "⚠️ Lead para revisar" | El lead **no** se pierde. Restaura la key después | | |
 | 09 | Cambiar `modo_email` a `automatico` y enviar `01` con **tu propio email** | El email llega a tu bandeja. `estado_email = enviado` | Vuelve a poner `borrador` después | | |
 | 10 | Workflow 02: cambiar a mano una `fecha_seguimiento` a hoy y pulsar "Execute workflow" | Recibes "📅 N leads para dar seguimiento hoy", con los calientes primero | | | |
-| 11 | Workflow 03: en el 01, poner un ID de Sheet incorrecto y enviar `01` (URL de producción, workflow activo) | Fila en `Errores` (si el Sheet de errores funciona) y email "❌ Error en ..." | Restaura el ID después | | |
+| 11 | Workflow 03: en el 01, poner un ID de Sheet incorrecto y enviar `01` (URL de producción, workflow publicado) | Fila en `Errores` (si el Sheet de errores funciona) y email "❌ Error en ..." | Restaura el ID después | | |
 
 > ⚠️ Usa emails tuyos o de ejemplo en las pruebas con envío real (caso 09). Los payloads usan dominios ficticios: no envíes emails automáticos a ellos.
 
