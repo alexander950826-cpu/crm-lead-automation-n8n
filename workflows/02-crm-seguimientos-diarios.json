@@ -1,0 +1,204 @@
+{
+  "name": "CRM Leads con IA v2 - Seguimientos Diarios",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "id": "39fc3eda-5e4e-49c7-922a-cfc2eb085933",
+      "name": "Cada Dia 9am",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "REEMPLAZAR_ID_GOOGLE_SHEETS",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "name"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "estado_seguimiento",
+              "lookupValue": "pendiente"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c10e8b01-ac9f-4305-b177-b3429e344e28",
+      "name": "Leer Leads Pendientes",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        220,
+        300
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REEMPLAZAR_CREDENCIAL",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "b4fa9ced-842c-4ccc-b52b-3274ce6e6ba6",
+              "leftValue": "={{ $json.fecha_seguimiento <= $now.toFormat('yyyy-MM-dd') }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "728264f7-b816-48a7-bb9a-403b51befc9d",
+      "name": "Filtrar Seguimientos de Hoy",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Junta todos los leads de hoy en un solo email de resumen\nconst leads = $input.all().map(i => i.json);\nconst orden = { caliente: 0, pendiente_revision: 1, templado: 2, frio: 3 };\nleads.sort((a, b) => (orden[a.categoria] ?? 9) - (orden[b.categoria] ?? 9));\nconst lineas = leads.map(l =>\n  `• [${l.categoria} ${l.score}] ${l.nombre} (${l.empresa}) - ${l.email}\\n   ➡️ ${l.siguiente_paso}`\n);\nreturn [{ json: {\n  total: leads.length,\n  resumen: lineas.join('\\n\\n'),\n  emails: leads.map(l => l.email),\n} }];"
+      },
+      "id": "17c7c574-377c-4923-bb22-75f7c73949c9",
+      "name": "Crear Resumen",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "REEMPLAZAR_TU_EMAIL@example.com",
+        "subject": "=📅 {{ $json.total }} leads para dar seguimiento hoy",
+        "emailType": "text",
+        "message": "=Hola Diego, estos leads esperan seguimiento hoy:\n\n{{ $json.resumen }}\n\nAl contactarlos, cambia estado_seguimiento a 'contactado' en la hoja.",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "a01a6b28-7dba-4346-8ef8-ee6c3034a7fe",
+      "name": "Gmail - Recordatorio de Seguimientos",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        880,
+        300
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "REEMPLAZAR_CREDENCIAL",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## 📅 Seguimientos diarios\nCada día a las 9:00 busca leads con `estado_seguimiento = pendiente` y `fecha_seguimiento` de hoy o anterior, y te envía **un solo email** con la lista ordenada (calientes primero).",
+        "width": 460,
+        "height": 200,
+        "color": 4
+      },
+      "id": "7ad8f65d-5640-4309-b54c-74dff61c8a2e",
+      "name": "Nota - Seguimientos",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -20
+      ]
+    }
+  ],
+  "connections": {
+    "Cada Dia 9am": {
+      "main": [
+        [
+          {
+            "node": "Leer Leads Pendientes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer Leads Pendientes": {
+      "main": [
+        [
+          {
+            "node": "Filtrar Seguimientos de Hoy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filtrar Seguimientos de Hoy": {
+      "main": [
+        [
+          {
+            "node": "Crear Resumen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Crear Resumen": {
+      "main": [
+        [
+          {
+            "node": "Gmail - Recordatorio de Seguimientos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "errorWorkflow": "REEMPLAZAR_ID_WORKFLOW_ERRORES",
+    "timezone": "America/Bogota"
+  },
+  "tags": []
+}

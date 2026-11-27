@@ -1,0 +1,10 @@
+{
+  "nombre": "Laura Gómez",
+  "email": "Laura.Gomez@ferreteriaandina.co ",
+  "empresa": "Ferretería Andina",
+  "telefono": "+57 300 123 4567",
+  "servicio_interes": "Automatización de ventas",
+  "presupuesto": "1500 USD",
+  "fuente": "formulario_web",
+  "mensaje": "Recibimos unos 200 pedidos al mes por web y WhatsApp y los pasamos a mano a Excel. Perdemos clientes porque tardamos en responder. Necesitamos automatizarlo este mes."
+}
