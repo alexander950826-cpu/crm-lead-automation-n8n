@@ -59,13 +59,13 @@ flowchart LR
 - **Prompt-injection safe.** The lead's text is wrapped in `<lead>` tags and the system prompt treats it as data. Test case `05` checks that "ignore all previous instructions..." gets flagged as spam.
 - **No invented prices.** The agent must call the catalog tool, which reads the `Servicios` tab.
 - **Deterministic category.** The category comes from the score in a Set node, so the AI can't return a "caliente" that doesn't match its own score.
-- **AI fallback.** 3 retries; if the model is down, the lead is still saved as `pendiente_revision` and you get an alert.
+- **Two AI providers.** If Gemini fails (for example a 503 "high demand" error on the free tier), the agent automatically switches to a **Groq** fallback model (also free). If both fail after 3 retries, the lead is still saved as `pendiente_revision` and you get an alert.
 - **The form is never blocked.** The webhook replies as soon as validation passes, before the AI runs.
 - **Human in the loop by default.** First emails are drafts until you choose to send them automatically.
 
 ## Tech stack
 
-n8n 2.x (self-hosted, Docker) · n8n AI Agent (LangChain) · Google Gemini 3.8 Flash · Structured Output Parser · Google Sheets · Gmail · Telegram (optional) · Webhooks / REST · JavaScript (Code node) · Python (validation script)
+n8n 2.x (self-hosted, Docker) · n8n AI Agent (LangChain) · Google Gemini 3.8 Flash · Groq (fallback model) · Structured Output Parser · Google Sheets · Gmail · Telegram (optional) · Webhooks / REST · JavaScript (Code node) · Python (validation script)
 
 ## Repository structure
 
@@ -84,13 +84,14 @@ v1/                                  previous version without AI (kept for compa
 
 ## Setup (about 20 minutes)
 
-**Requirements:** n8n 2.x (built for 2.35, self-hosted Docker or Cloud), a Google account, and a free [Gemini API key](https://aistudio.google.com/app/apikey).
+**Requirements:** n8n 2.x (built for 2.35, self-hosted Docker or Cloud), a Google account, a free [Gemini API key](https://aistudio.google.com/app/apikey) and a free [Groq API key](https://console.groq.com/keys) for the fallback model.
 
 1. **Google Sheet:** create a spreadsheet with three tabs named `Leads`, `Servicios` and `Errores`. Import the matching CSV from `docs/sheets-template/` into each one (File → Import → Replace current sheet). Edit `Servicios` with your real services.
 2. **Credentials in n8n** (*Credentials → Add credential*):
    - `Google Sheets OAuth2 API`
    - `Gmail OAuth2`
    - `Google Gemini (PaLM) API` → paste your Gemini API key. In the `Gemini Chat Model` node you can pick any current *Flash* model from the list (default in the file: `gemini-3.8-flash`)
+   - `Groq API` → paste your Groq API key. In `Groq Chat Model (respaldo)` pick a current Llama model from the list (default: `llama-3.3-70b-versatile`)
    - `Telegram API` (optional)
 3. **Import the workflows** (*Workflows → Import from file*), in this order: `03`, `02`, `01`.
 4. **Replace the placeholders** in each workflow:
@@ -170,7 +171,7 @@ Las pequeñas empresas pierden ventas por responder tarde. Los leads llegan de f
 - Las credenciales viven en n8n y el JSON solo tiene marcadores `REEMPLAZAR_...`.
 - Está protegido contra *prompt injection*: el texto del lead se trata como datos y el caso de prueba 05 lo comprueba.
 - La categoría se calcula a partir de la puntuación, así que es coherente con ella.
-- Si la IA falla 3 veces, el lead no se pierde: se guarda como `pendiente_revision` y te avisa.
+- Usa dos proveedores de IA: si Gemini falla (por ejemplo, un error 503 por saturación), el agente pasa solo a **Groq**, que también es gratis. Si los dos fallan 3 veces, el lead no se pierde: se guarda como `pendiente_revision` y te avisa.
 - El formulario recibe respuesta antes de que trabaje la IA, así que nunca se queda esperando.
 - Por defecto hay un humano en el proceso: los emails quedan como borradores.
 
@@ -179,7 +180,7 @@ Las pequeñas empresas pierden ventas por responder tarde. Los leads llegan de f
 Sigue los pasos de la sección **Setup** de arriba:
 
 1. Crea la hoja de Google con las 3 pestañas usando los CSV.
-2. Crea las credenciales en n8n: Sheets, Gmail, Gemini y, si quieres, Telegram.
+2. Crea las credenciales en n8n: Sheets, Gmail, Gemini, Groq y, si quieres, Telegram.
 3. Importa los workflows en el orden 03, 02, 01.
 4. Reemplaza los valores `REEMPLAZAR_`.
 5. Configura el nodo `Configuracion`.
