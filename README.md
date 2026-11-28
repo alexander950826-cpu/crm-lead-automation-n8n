@@ -65,7 +65,7 @@ flowchart LR
 
 ## Tech stack
 
-n8n 2.x (self-hosted, Docker) · n8n AI Agent (LangChain) · Google Gemini 2.5 Flash · Structured Output Parser · Google Sheets · Gmail · Telegram (optional) · Webhooks / REST · JavaScript (Code node) · Python (validation script)
+n8n 2.x (self-hosted, Docker) · n8n AI Agent (LangChain) · Google Gemini 3.8 Flash · Structured Output Parser · Google Sheets · Gmail · Telegram (optional) · Webhooks / REST · JavaScript (Code node) · Python (validation script)
 
 ## Repository structure
 
@@ -90,7 +90,7 @@ v1/                                  previous version without AI (kept for compa
 2. **Credentials in n8n** (*Credentials → Add credential*):
    - `Google Sheets OAuth2 API`
    - `Gmail OAuth2`
-   - `Google Gemini (PaLM) API` → paste your Gemini API key. In the `Gemini Chat Model` node you can pick any current *Flash* model from the list (default in the file: `gemini-2.5-flash`)
+   - `Google Gemini (PaLM) API` → paste your Gemini API key. In the `Gemini Chat Model` node you can pick any current *Flash* model from the list (default in the file: `gemini-3.8-flash`)
    - `Telegram API` (optional)
 3. **Import the workflows** (*Workflows → Import from file*), in this order: `03`, `02`, `01`.
 4. **Replace the placeholders** in each workflow:
